@@ -1,10 +1,6 @@
 package com.course.demoSecurity.security;
 
 import java.util.Arrays;
-
-import javax.sql.DataSource;
-
-import org.springframework.security.config.Customizer;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
