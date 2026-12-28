@@ -16,7 +16,7 @@ public class DemoSecurityConfig {
 
         UserDetails john = User.builder()
                 .username("john")
-                .password("{noop}test123")
+                .password("{noop}abcd")
                 .roles("EMPLOYEE")
                 .build();
 
@@ -39,6 +39,9 @@ public class DemoSecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.authorizeHttpRequests(configure ->
                 configure
+                    .requestMatchers("/").hasRole("EMPLOYEE")
+                    .requestMatchers("/leaders/**").hasRole("MANAGER")
+                    .requestMatchers("/systems/**").hasRole("ADMIN")
                     .anyRequest().authenticated()
         ).formLogin(form ->
             form
@@ -47,6 +50,8 @@ public class DemoSecurityConfig {
                 .permitAll()
         ).logout(logout ->
             logout.permitAll()
+        ).exceptionHandling(configurer ->
+            configurer.accessDeniedPage("/acess-danied")
         );
 
         return httpSecurity.build();

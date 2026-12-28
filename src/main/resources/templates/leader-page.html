@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+                xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leader Page</title>
+</head>
+
+<body>
+
+    <h2>Leader Page</h2>
+    <hr>
+
+    <p>
+        Usuário: <span sec:authentication="principal.username"></span>
+        <br><br>
+        Permissões: <span sec:authentication="principal.authorities"></span>
+    </p>
+
+    <hr>
+    Página Leader page
+    <form action="#" th:action="@{/logout}" method="POST">
+        <input type="submit" value="Logout" />
+    </form>
+</body>
+</html>

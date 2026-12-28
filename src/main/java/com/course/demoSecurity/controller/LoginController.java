@@ -10,4 +10,10 @@ public class LoginController {
     public String getLoginPage() {
         return "fancy-login";
     }
+
+    @GetMapping("/acess-danied")
+    public String showAccessDenied() {
+
+        return "acess-danied";
+    }
 }
